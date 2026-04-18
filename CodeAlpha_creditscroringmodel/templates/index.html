@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/chart.js" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>💳 Credit Risk Assessment</h1>
+        <p>Enter financial data for ensemble prediction (LR + DT + RF)</p>
+    </header>
+
+    <main>
+        <form id="credit-form">
+            <div class="feature-group">
+                <label>Age: <span id="age-val">45</span></label>
+                <input type="range" id="age" min="18" max="80" value="45">
+            </div>
+            <div class="feature-group">
+                <label>Annual Income ($): <span id="income-val">$50,000</span></label>
+                <input type="range" id="income" min="10000" max="200000" value="50000" step="5000">
+            </div>
+            <div class="feature-group">
+                <label>Debt Ratio (0-1): <span id="debt_ratio-val">0.35</span></label>
+                <input type="range" id="debt_ratio" min="0" max="1" value="0.35" step="0.01">
+            </div>
+            <div class="feature-group">
+                <label>Months on Loan: <span id="months_loan-val">60</span></label>
+                <input type="range" id="months_loan" min="1" max="360" value="60">
+            </div>
+            <div class="feature-group">
+                <label>Late Payments (past 2y): <span id="late_payments-val">1</span></label>
+                <input type="range" id="late_payments" min="0" max="10" value="1">
+            </div>
+            <div class="feature-group">
+                <label>Credit Utilization (0-1): <span id="credit_util-val">0.4</span></label>
+                <input type="range" id="credit_util" min="0" max="1" value="0.4" step="0.01">
+            </div>
+            <div class="feature-group">
+                <label>Credit Lines: <span id="num_credit_lines-val">3</span></label>
+                <input type="range" id="num_credit_lines" min="1" max="15" value="3">
+            </div>
+            <div class="feature-group">
+                <label>Recent Inquiries: <span id="recent_inquiries-val">0</span></label>
+                <input type="range" id="recent_inquiries" min="0" max="5" value="0">
+            </div>
+        </form>
+
+        <div class="controls">
+            <button onclick="predictRisk()">Predict Risk</button>
+            <button onclick="resetForm()">Reset</button>
+        </div>
+
+        <div id="result" class="result"></div>
+        <canvas id="risk-chart" width="400" height="200"></canvas>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
+
